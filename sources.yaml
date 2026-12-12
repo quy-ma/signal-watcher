@@ -1,0 +1,74 @@
+# Watcher sources. Weekend 1 runs ONE source end to end (enabled: true).
+# The other 13 are listed so turning them on is a one-line change.
+# Feed URLs marked "check" have not been verified yet.
+sources:
+  - id: import-ai
+    name: Import AI (Jack Clark)
+    url: https://jack-clark.net/feed/
+    themes: [market-river, blast-radius]
+    enabled: true
+  - id: fed-feds-notes
+    name: Federal Reserve FEDS Notes
+    url: https://www.federalreserve.gov/feeds/feds_notes.xml  # check
+    themes: [velocity]
+    enabled: false
+  - id: stlouisfed-on-the-economy
+    name: St. Louis Fed, On the Economy
+    url: https://www.stlouisfed.org/rss/page%20resources/publications/blog%20entries  # check
+    themes: [velocity]
+    enabled: false
+  - id: nber
+    name: NBER new working papers
+    url: https://www.nber.org/rss/new.xml  # check
+    themes: [coordination, market-river, velocity]
+    enabled: false
+  - id: cfpb
+    name: CFPB newsroom
+    url: https://www.consumerfinance.gov/about-us/newsroom/feed/  # check
+    themes: [market-river]
+    enabled: false
+  - id: ftc
+    name: FTC press releases
+    url: https://www.ftc.gov/feeds/press-release.xml  # check
+    themes: [coordination, market-river]
+    enabled: false
+  - id: pew
+    name: Pew Research Center
+    url: https://www.pewresearch.org/feed/  # check
+    themes: [market-river, velocity, life-currencies]
+    enabled: false
+  - id: ai-safety-newsletter
+    name: AI Safety Newsletter (CAIS)
+    url: https://newsletter.safe.ai/feed  # check
+    themes: [blast-radius]
+    enabled: false
+  - id: lawfare
+    name: Lawfare
+    url: https://www.lawfaremedia.org/feeds/articles  # check
+    themes: [blast-radius]
+    enabled: false
+  - id: stratechery
+    name: Stratechery (free articles)
+    url: https://stratechery.com/feed/  # check
+    themes: [coordination, market-river]
+    enabled: false
+  - id: kyla-scanlon
+    name: Kyla Scanlon
+    url: https://kyla.substack.com/feed  # check
+    themes: [coordination, velocity, life-currencies]
+    enabled: false
+  - id: noahpinion
+    name: Noahpinion
+    url: https://www.noahpinion.blog/feed  # check
+    themes: [market-river, velocity]
+    enabled: false
+  - id: planet-money
+    name: Planet Money
+    url: https://feeds.npr.org/510289/podcast.xml  # check
+    themes: [market-river, velocity, life-currencies]
+    enabled: false
+  - id: bls
+    name: BLS news releases
+    url: https://www.bls.gov/feed/news_release.rss  # check
+    themes: [life-currencies]
+    enabled: false

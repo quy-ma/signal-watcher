@@ -1,0 +1,85 @@
+"""Command line entry point.
+
+    python -m signal_watcher watch                  # weekly run: fetch, score, digest
+    python -m signal_watcher watch --since-days 28  # backfill the last 4 weeks
+    python -m signal_watcher watch --dry-run        # no API calls (fake scores), for testing
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import digest
+from .config import load_sources, load_themes
+from .fetch import fetch_source
+from .llm import LLM, RunLog
+from .score import score_unscored
+from .store import Store
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="signal_watcher")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    w = sub.add_parser("watch", help="fetch, score, and write this week's digest")
+    w.add_argument("--since-days", type=int, default=7)
+    w.add_argument("--sources", type=Path, default=ROOT / "sources.yaml")
+    w.add_argument("--themes", type=Path, default=ROOT / "themes.md")
+    w.add_argument("--db", type=Path, default=ROOT / "data" / "watcher.db")
+    w.add_argument("--out", type=Path, default=ROOT / "digests")
+    w.add_argument("--runs", type=Path, default=ROOT / "runs.jsonl")
+    w.add_argument("--candidates", type=int, default=15, help="top-scored items sent to the writer")
+    w.add_argument("--min-score", type=int, default=5, help="items below this never reach the digest")
+    w.add_argument("--dry-run", action="store_true", help="use fake scores instead of the API")
+    args = p.parse_args(argv)
+
+    now = datetime.now(timezone.utc)
+    since = now - timedelta(days=args.since_days)
+    log = RunLog(command=" ".join(argv if argv is not None else sys.argv[1:]))
+    themes = load_themes(args.themes)
+    store = Store(args.db)
+
+    # 1. Fetch + dedupe
+    fetched = new = 0
+    for src in load_sources(args.sources):
+        items, err = fetch_source(src, since)
+        if err:
+            log.errors.append(err)
+        fetched += len(items)
+        new += store.add_new(items)
+    log.stats.update(fetched=fetched, new=new)
+
+    if args.dry_run:
+        from .fake import FakeLLM
+        llm = FakeLLM(log)
+    else:
+        llm = LLM(log)
+
+    # 2. Score
+    log.stats.update(score_unscored(llm, store, themes))
+
+    # 3. Digest
+    candidates = store.candidates(since.isoformat(), args.candidates, args.min_score)
+    picks = digest.choose(llm, themes, candidates) if candidates else []
+    name = digest.week_name(now) + ("-dryrun" if args.dry_run else "")
+    window = f"{since:%b %d} to {now:%b %d, %Y}"
+    path = args.out / f"{name}.md"
+    digest.write(path, digest.render(name, themes, candidates, picks, window, log))
+    if not args.dry_run:
+        store.mark_in_digest([pk.item_id for pk in picks], name)
+    log.stats.update(candidates=len(candidates), picked=len(picks), digest=str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path))
+
+    rec = log.write(args.runs)
+    print(f"digest: {path}")
+    print(f"fetched {fetched}, new {new}, scored {log.stats['scored']}, picked {len(picks)}; "
+          f"{rec['model_calls']} model calls, ${rec['cost_usd']:.4f}, {rec['latency_s']}s")
+    for e in rec["errors"]:
+        print(f"warning: {e}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

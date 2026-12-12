@@ -1,0 +1,65 @@
+"""Pull items from RSS feeds."""
+from __future__ import annotations
+
+import hashlib
+import html
+import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+
+import feedparser
+
+from .config import Source
+
+USER_AGENT = "signal-watcher/0.1 (+https://github.com)"
+_TAGS = re.compile(r"<[^>]+>")
+
+
+@dataclass
+class Item:
+    id: str            # stable hash of the link, used for dedupe
+    source_id: str
+    title: str
+    link: str
+    published: datetime
+    summary: str
+
+
+def _clean(text: str, limit: int = 1500) -> str:
+    text = html.unescape(_TAGS.sub(" ", text or ""))
+    return " ".join(text.split())[:limit]
+
+
+def _published(entry) -> datetime | None:
+    for key in ("published_parsed", "updated_parsed"):
+        t = entry.get(key)
+        if t:
+            return datetime(*t[:6], tzinfo=timezone.utc)
+    return None
+
+
+def fetch_source(source: Source, since: datetime) -> tuple[list[Item], str | None]:
+    """Return (items newer than `since`, error message or None).
+
+    A broken feed returns an error instead of raising, so one bad source
+    never sinks the weekly run.
+    """
+    feed = feedparser.parse(source.url, agent=USER_AGENT)
+    if feed.bozo and not feed.entries:
+        return [], f"{source.id}: {feed.get('bozo_exception', 'unparseable feed')}"
+    items = []
+    for e in feed.entries:
+        link = e.get("link")
+        pub = _published(e)
+        if not link or pub is None or pub < since:
+            continue
+        body = e.get("summary") or (e.get("content") or [{}])[0].get("value", "")
+        items.append(Item(
+            id=hashlib.sha256(link.encode()).hexdigest()[:16],
+            source_id=source.id,
+            title=_clean(e.get("title", ""), 300),
+            link=link,
+            published=pub,
+            summary=_clean(body),
+        ))
+    return items, None

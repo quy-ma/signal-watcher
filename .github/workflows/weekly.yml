@@ -1,0 +1,39 @@
+name: weekly digest
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # Mondays 12:00 UTC (7 AM Eastern)
+  workflow_dispatch:
+    inputs:
+      since_days:
+        description: "How many days back to look (28 = 4-week backfill)"
+        default: "7"
+
+permissions:
+  contents: write   # the run commits the digest, the SQLite db, and runs.jsonl
+
+concurrency: weekly-digest
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Run watcher
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m signal_watcher watch --since-days "${{ inputs.since_days || '7' }}"
+      - name: Commit digest
+        run: |
+          git config user.name "signal-watcher[bot]"
+          git config user.email "signal-watcher@users.noreply.github.com"
+          git add digests runs.jsonl data/watcher.db
+          git diff --cached --quiet || git commit -m "digest: $(date -u +%G-W%V)"
+          git push
