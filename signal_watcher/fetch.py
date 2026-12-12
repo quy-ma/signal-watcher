@@ -25,7 +25,7 @@ class Item:
     summary: str
 
 
-def _clean(text: str, limit: int = 1500) -> str:
+def _clean(text: str, limit: int = 12000) -> str:
     text = html.unescape(_TAGS.sub(" ", text or ""))
     return " ".join(text.split())[:limit]
 
@@ -53,7 +53,10 @@ def fetch_source(source: Source, since: datetime) -> tuple[list[Item], str | Non
         pub = _published(e)
         if not link or pub is None or pub < since:
             continue
-        body = e.get("summary") or (e.get("content") or [{}])[0].get("value", "")
+        # Many feeds put a short teaser in <description> and the full post in
+        # <content:encoded>. Take whichever is longer so the scorer sees the substance.
+        content = (e.get("content") or [{}])[0].get("value", "")
+        body = max(e.get("summary", ""), content, key=len)
         items.append(Item(
             id=hashlib.sha256(link.encode()).hexdigest()[:16],
             source_id=source.id,

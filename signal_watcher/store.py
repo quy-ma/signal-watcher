@@ -32,11 +32,14 @@ class Store:
         self.db.executescript(SCHEMA)
 
     def add_new(self, items: list[Item]) -> int:
-        """Insert items not seen before. Returns how many were new."""
+        """Insert unseen items and refresh ones whose text grew. Returns rows changed."""
         before = self.db.total_changes
         self.db.executemany(
             "INSERT OR IGNORE INTO items (id, source_id, title, link, published, summary)"
-            " VALUES (?, ?, ?, ?, ?, ?)",
+            " VALUES (?, ?, ?, ?, ?, ?)"
+            # If the feed now gives a fuller text, keep it and rescore (unless already in a digest).
+            " ON CONFLICT(id) DO UPDATE SET summary=excluded.summary, score=NULL, theme=NULL, reason=NULL"
+            " WHERE length(excluded.summary) > length(items.summary) AND items.digest IS NULL",
             [(i.id, i.source_id, i.title, i.link, i.published.isoformat(), i.summary) for i in items],
         )
         self.db.commit()
