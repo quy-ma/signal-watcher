@@ -48,3 +48,12 @@ def test_broken_feed_does_not_crash(tmp_path):
                  "--out", str(tmp_path / "d"), "--runs", str(tmp_path / "r.jsonl")]) == 0
     rec = json.loads((tmp_path / "r.jsonl").read_text())
     assert rec["errors"]
+
+
+def test_all_scores_failing_exits_nonzero(tmp_path, monkeypatch):
+    import signal_watcher.fake as fake
+    def boom(self, **kw):
+        raise RuntimeError("no key")
+    monkeypatch.setattr(fake.FakeLLM, "parse", boom)
+    assert run(tmp_path) == 1
+    assert not (tmp_path / "digests").exists()

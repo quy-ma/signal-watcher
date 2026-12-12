@@ -60,6 +60,15 @@ def main(argv: list[str] | None = None) -> int:
 
     # 2. Score
     log.stats.update(score_unscored(llm, store, themes))
+    if log.stats["score_failed"] and not log.stats["scored"]:
+        # Every call failed: almost always a missing key or an outage. Fail loudly
+        # (red X in Actions) instead of committing an empty digest. Items stay
+        # unscored and are retried on the next run.
+        rec = log.write(args.runs)
+        print(f"error: all {log.stats['score_failed']} scoring calls failed; no digest written", file=sys.stderr)
+        for e in rec["errors"][:3]:
+            print(f"  {e}", file=sys.stderr)
+        return 1
 
     # 3. Digest
     candidates = store.candidates(since.isoformat(), args.candidates, args.min_score)
