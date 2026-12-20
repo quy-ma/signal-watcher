@@ -1,0 +1,6 @@
+# Candidate feed URLs for sources whose first URL was wrong.
+sources:
+  - {id: stlfed-ote, name: StL, url: "https://www.stlouisfed.org/rss/on-the-economy"}
+  - {id: fred-blog, name: FRED Blog, url: "https://fredblog.stlouisfed.org/feed/"}
+  - {id: lawfare-2, name: Lawfare, url: "https://www.lawfaremedia.org/rss.xml"}
+  - {id: lawfare-3, name: Lawfare, url: "https://www.lawfaremedia.org/feed"}

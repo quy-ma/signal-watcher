@@ -50,8 +50,9 @@ def fetch_source(source: Source, since: datetime) -> tuple[list[Item], str | Non
     items = []
     for e in feed.entries:
         link = e.get("link")
-        pub = _published(e)
-        if not link or pub is None or pub < since:
+        # Some feeds (NBER) carry no dates; treat those as published when first seen.
+        pub = _published(e) or datetime.now(timezone.utc)
+        if not link or pub < since:
             continue
         # Many feeds put a short teaser in <description> and the full post in
         # <content:encoded>. Take whichever is longer so the scorer sees the substance.

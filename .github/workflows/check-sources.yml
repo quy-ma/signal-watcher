@@ -2,6 +2,10 @@ name: check sources
 
 on:
   workflow_dispatch:
+    inputs:
+      sources:
+        description: "Sources file to check"
+        default: "sources.yaml"
 
 permissions:
   contents: write
@@ -17,7 +21,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m signal_watcher check-sources
+      - run: python -m signal_watcher check-sources --sources "${{ inputs.sources }}" --out sources-status.md
       - name: Commit status
         run: |
           git config user.name "signal-watcher[bot]"
