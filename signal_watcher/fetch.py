@@ -49,11 +49,29 @@ def page_text(url: str, limit: int = 60_000) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as r:
         ctype = r.headers.get("content-type", "")
+        if "pdf" in ctype or url.lower().endswith(".pdf"):
+            text = pdf_text(r.read(30_000_000), limit)
+            if not text:
+                raise ValueError("PDF has no extractable text")
+            return text
         if "html" not in ctype and "text" not in ctype and "xml" not in ctype:
             raise ValueError(f"not a web page ({ctype.split(';')[0] or 'unknown type'})")
         raw = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
     raw = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)[^>]*>.*?</\1>", " ", raw)
     return " ".join(html.unescape(_TAGS.sub(" ", raw)).split())[:limit]
+
+
+def pdf_text(data: bytes, limit: int) -> str:
+    import io
+    from pypdf import PdfReader
+    out, n = [], 0
+    for page in PdfReader(io.BytesIO(data)).pages:
+        t = page.extract_text() or ""
+        out.append(t)
+        n += len(t)
+        if n > limit:
+            break
+    return " ".join(" ".join(out).split())[:limit]
 
 
 def fetch_source(source: Source, since: datetime, open_articles: bool = True) -> tuple[list[Item], str | None]:

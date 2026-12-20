@@ -73,7 +73,7 @@ def judge_via_web_fetch(llm: LLM, url: str, numbered: str) -> list[Verdict]:
     web_fetch tool opens the page, then the model judges."""
     text = llm.research(step="citecheck-fetch", model=SCORER_MODEL, system=FETCH_JUDGE,
                         user=f"URL: {url}\n\nCLAIMS:\n{numbered}",
-                        tools=[{"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 1,
+                        tools=[{"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 3,
                                 "max_content_tokens": 30000}],
                         effort="low", max_tokens=8000)
     blob = text[text.find("{"): text.rfind("}") + 1]
