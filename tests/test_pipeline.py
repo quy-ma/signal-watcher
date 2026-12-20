@@ -47,7 +47,7 @@ def test_config_files_parse():
     assert [t.id for t in load_themes(ROOT / "themes.md")] == [
         "coordination", "market-river", "blast-radius", "velocity", "life-currencies"]
     assert len(load_sources(ROOT / "sources.yaml", include_disabled=True)) == 14
-    assert len(load_sources(ROOT / "sources.yaml")) == 1  # weekend 1: one source on
+    assert len(load_sources(ROOT / "sources.yaml")) == 11
 
 
 def test_end_to_end_writes_digest_and_run_log(tmp_path):

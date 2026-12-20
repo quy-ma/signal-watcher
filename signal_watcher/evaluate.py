@@ -21,7 +21,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 from .brief import run_brief
-from .citecheck import page_text
+from .fetch import page_text
 from .llm import LLM, WRITER_MODEL
 
 

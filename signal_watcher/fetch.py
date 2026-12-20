@@ -7,6 +7,8 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
+import urllib.request
+
 import feedparser
 
 from .config import Source
@@ -38,7 +40,23 @@ def _published(entry) -> datetime | None:
     return None
 
 
-def fetch_source(source: Source, since: datetime) -> tuple[list[Item], str | None]:
+SHORT_TEXT = 800  # feeds that only send a teaser: open the article itself
+
+
+def page_text(url: str, limit: int = 60_000) -> str:
+    """Plain text of a web page. Raises on HTTP errors (a 403 means the site
+    doesn't want automated readers; callers fall back instead of working around it)."""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        ctype = r.headers.get("content-type", "")
+        if "html" not in ctype and "text" not in ctype and "xml" not in ctype:
+            raise ValueError(f"not a web page ({ctype.split(';')[0] or 'unknown type'})")
+        raw = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
+    raw = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)[^>]*>.*?</\1>", " ", raw)
+    return " ".join(html.unescape(_TAGS.sub(" ", raw)).split())[:limit]
+
+
+def fetch_source(source: Source, since: datetime, open_articles: bool = True) -> tuple[list[Item], str | None]:
     """Return (items newer than `since`, error message or None).
 
     A broken feed returns an error instead of raising, so one bad source
@@ -58,13 +76,19 @@ def fetch_source(source: Source, since: datetime) -> tuple[list[Item], str | Non
         # <content:encoded>. Take whichever is longer so the scorer sees the substance.
         content = (e.get("content") or [{}])[0].get("value", "")
         body = max(e.get("summary", ""), content, key=len)
+        text = _clean(body)
+        if open_articles and len(text) < SHORT_TEXT:
+            try:
+                text = page_text(link, 12000) or text
+            except Exception:
+                pass  # keep the teaser
         items.append(Item(
             id=hashlib.sha256(link.encode()).hexdigest()[:16],
             source_id=source.id,
             title=_clean(e.get("title", ""), 300),
             link=link,
             published=pub,
-            summary=_clean(body),
+            summary=text,
         ))
     return items, None
 

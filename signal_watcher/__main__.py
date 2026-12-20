@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     # 1. Fetch + dedupe
     fetched = new = 0
     for src in load_sources(args.sources):
-        items, err = fetch_source(src, since)
+        items, err = fetch_source(src, since, open_articles=not args.dry_run)
         if err:
             log.errors.append(err)
         fetched += len(items)

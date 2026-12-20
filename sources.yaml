@@ -1,6 +1,6 @@
-# Watcher sources. Weekend 1 runs ONE source end to end (enabled: true).
-# The other 13 are listed so turning them on is a one-line change.
-# Feed URLs marked "check" have not been verified yet.
+# Watcher sources. Health check: python -m signal_watcher check-sources (or the
+# "check sources" workflow), which writes sources-status.md.
+# Three sources refuse automated readers (HTTP 403) and stay off; we don't work around that.
 sources:
   - id: import-ai
     name: Import AI (Jack Clark)
@@ -9,66 +9,66 @@ sources:
     enabled: true
   - id: fed-feds-notes
     name: Federal Reserve FEDS Notes
-    url: https://www.federalreserve.gov/feeds/feds_notes.xml  # check
+    url: https://www.federalreserve.gov/feeds/feds_notes.xml
     themes: [velocity]
-    enabled: false
-  - id: stlouisfed-on-the-economy
-    name: St. Louis Fed, On the Economy
-    url: https://www.stlouisfed.org/rss/page%20resources/publications/blog%20entries  # check
+    enabled: true
+  - id: fred-blog
+    name: St. Louis Fed, FRED Blog (On the Economy feed is broken)
+    url: https://fredblog.stlouisfed.org/feed/
     themes: [velocity]
-    enabled: false
+    enabled: true
   - id: nber
     name: NBER new working papers
-    url: https://www.nber.org/rss/new.xml  # check
+    url: https://www.nber.org/rss/new.xml
     themes: [coordination, market-river, velocity]
-    enabled: false
+    enabled: true
   - id: cfpb
     name: CFPB newsroom
-    url: https://www.consumerfinance.gov/about-us/newsroom/feed/  # check
+    url: https://www.consumerfinance.gov/about-us/newsroom/feed/
     themes: [market-river]
-    enabled: false
+    enabled: true
   - id: ftc
     name: FTC press releases
-    url: https://www.ftc.gov/feeds/press-release.xml  # check
+    url: https://www.ftc.gov/feeds/press-release.xml  # blocks automated readers (HTTP 403), left off
     themes: [coordination, market-river]
     enabled: false
   - id: pew
     name: Pew Research Center
-    url: https://www.pewresearch.org/feed/  # check
+    url: https://www.pewresearch.org/feed/
     themes: [market-river, velocity, life-currencies]
-    enabled: false
+    enabled: true
   - id: ai-safety-newsletter
     name: AI Safety Newsletter (CAIS)
-    url: https://newsletter.safe.ai/feed  # check
+    url: https://newsletter.safe.ai/feed
     themes: [blast-radius]
-    enabled: false
+    enabled: true
   - id: lawfare
     name: Lawfare
-    url: https://www.lawfaremedia.org/feeds/articles  # check
+    url: https://www.lawfaremedia.org/feeds/articles
     themes: [blast-radius]
-    enabled: false
+    enabled: true
   - id: stratechery
     name: Stratechery (free articles)
-    url: https://stratechery.com/feed/  # check
+    url: https://stratechery.com/feed/
     themes: [coordination, market-river]
-    enabled: false
+    enabled: true
   - id: kyla-scanlon
     name: Kyla Scanlon
-    url: https://kyla.substack.com/feed  # check
+    url: https://kyla.substack.com/feed  # blocks automated readers (HTTP 403), left off
     themes: [coordination, velocity, life-currencies]
     enabled: false
   - id: noahpinion
     name: Noahpinion
-    url: https://www.noahpinion.blog/feed  # check
+    url: https://www.noahpinion.blog/feed
     themes: [market-river, velocity]
-    enabled: false
+    enabled: true
   - id: planet-money
     name: Planet Money
-    url: https://feeds.npr.org/510289/podcast.xml  # check
+    url: https://feeds.npr.org/510289/podcast.xml
     themes: [market-river, velocity, life-currencies]
-    enabled: false
+    enabled: true
   - id: bls
     name: BLS news releases
-    url: https://www.bls.gov/feed/news_release.rss  # check
+    url: https://www.bls.gov/feed/news_release.rss  # blocks automated readers (HTTP 403), left off
     themes: [life-currencies]
     enabled: false

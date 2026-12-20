@@ -105,17 +105,20 @@ class LLM:
         for _ in range(max_resumes + 1):
             t0 = time.monotonic()
             try:
+                extra = ({"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+                         if model == WRITER_MODEL else {})
                 with self.client.beta.messages.stream(
                     model=model, max_tokens=max_tokens, system=system, messages=messages,
-                    tools=tools, output_config={"effort": effort},
-                    betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+                    tools=tools, output_config={"effort": effort}, **extra,
                 ) as stream:
                     resp = stream.get_final_message()
             except anthropic.APIError as e:
                 self.log.calls.append(Call(step, model, 0, 0, 0.0, time.monotonic() - t0, f"{type(e).__name__}: {e}"))
                 raise
             u = resp.usage
-            searches = getattr(getattr(u, "server_tool_use", None), "web_search_requests", 0) or 0
+            stu = getattr(u, "server_tool_use", None)
+            searches = getattr(stu, "web_search_requests", 0) or 0
+            fetches = getattr(stu, "web_fetch_requests", 0) or 0
             served = getattr(resp, "model", model) or model
             self.log.calls.append(Call(
                 step, served, u.input_tokens + (u.cache_read_input_tokens or 0) + (u.cache_creation_input_tokens or 0),
@@ -123,7 +126,7 @@ class LLM:
                 cost(served, u.input_tokens + (u.cache_creation_input_tokens or 0), u.output_tokens)
                 + (u.cache_read_input_tokens or 0) * PRICES.get(served, (0, 0))[0] / 10 / 1_000_000
                 + searches * WEB_SEARCH_USD,
-                round(time.monotonic() - t0, 2), tool_calls=searches))
+                round(time.monotonic() - t0, 2), tool_calls=searches + fetches))
             texts += [b.text for b in resp.content if b.type == "text"]
             if resp.stop_reason == "refusal":
                 self.log.calls[-1].error = "refusal"

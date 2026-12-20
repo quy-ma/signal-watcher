@@ -6,15 +6,14 @@ can't confirm is flagged in the brief, never silently kept.
 """
 from __future__ import annotations
 
-import html
+import json
 import re
-import urllib.request
 from dataclasses import dataclass
 from typing import Literal
 
 from pydantic import BaseModel
 
-from .fetch import USER_AGENT
+from .fetch import page_text
 from .llm import LLM, SCORER_MODEL, Refused
 
 CITE = re.compile(r"\[(\d+)\]")
@@ -54,15 +53,6 @@ def parse(brief: str) -> tuple[list[Claim], dict[int, str]]:
     return claims, sources
 
 
-def page_text(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        ctype = r.headers.get("content-type", "")
-        if "html" not in ctype and "text" not in ctype and "xml" not in ctype:
-            raise ValueError(f"not a web page ({ctype.split(';')[0] or 'unknown type'})")
-        raw = r.read(3_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
-    raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split())[:PAGE_LIMIT]
 
 
 JUDGE = """You check citations. For each numbered claim, decide whether the PAGE TEXT supports it.
@@ -70,6 +60,27 @@ supported = the page states it (numbers and dates must match).
 partly = the page supports part of it, or the numbers/dates differ.
 not_found = the page does not say it.
 Give a short exact quote as evidence when supported or partly. Return one result per claim, in order."""
+
+
+FETCH_JUDGE = JUDGE + """
+Open the URL with web_fetch first. Then answer with ONLY a JSON object, no other text:
+{"results": [{"verdict": "supported|partly|not_found", "evidence": "..."}]}
+If the page cannot be opened, answer {"error": "<why>"}."""
+
+
+def judge_via_web_fetch(llm: LLM, url: str, numbered: str) -> list[Verdict]:
+    """Fallback for pages plain Python can't read (PDFs, some sites): Claude's own
+    web_fetch tool opens the page, then the model judges."""
+    text = llm.research(step="citecheck-fetch", model=SCORER_MODEL, system=FETCH_JUDGE,
+                        user=f"URL: {url}\n\nCLAIMS:\n{numbered}",
+                        tools=[{"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 1,
+                                "max_content_tokens": 30000}],
+                        effort="low", max_tokens=8000)
+    blob = text[text.find("{"): text.rfind("}") + 1]
+    data = json.loads(blob)
+    if "error" in data:
+        raise ValueError(data["error"])
+    return Verdicts.model_validate(data).results
 
 
 def check_citations(llm: LLM, brief: str) -> list[dict]:
@@ -86,19 +97,26 @@ def check_citations(llm: LLM, brief: str) -> list[dict]:
             else:
                 by_url.setdefault(url, []).append(c)
     for url, cs in by_url.items():
-        try:
-            text = page_text(url)
-        except Exception as e:
-            results += [{"claim": c, "url": url, "verdict": "unreachable", "evidence": str(e)[:120]} for c in cs]
-            continue
         numbered = "\n".join(f"{i + 1}. {c.text}" for i, c in enumerate(cs))
         try:
-            v = llm.parse(step="citecheck", model=SCORER_MODEL, system=JUDGE,
-                          user=f"CLAIMS:\n{numbered}\n\nPAGE TEXT ({url}):\n{text}",
-                          schema=Verdicts, effort="low", max_tokens=4000).results
-        except (Refused, Exception) as e:
-            results += [{"claim": c, "url": url, "verdict": "unchecked", "evidence": str(e)[:120]} for c in cs]
-            continue
+            text = page_text(url)
+        except Exception as first:
+            try:
+                v = judge_via_web_fetch(llm, url, numbered)
+            except Exception as e:
+                why = f"{first}; web_fetch: {e}"[:160]
+                results += [{"claim": c, "url": url, "verdict": "unreachable", "evidence": why} for c in cs]
+                continue
+        else:
+            try:
+                v = llm.parse(step="citecheck", model=SCORER_MODEL, system=JUDGE,
+                              user=f"CLAIMS:\n{numbered}\n\nPAGE TEXT ({url}):\n{text}",
+                              schema=Verdicts, effort="low", max_tokens=4000).results
+            except (Refused, Exception) as e:
+                results += [{"claim": c, "url": url, "verdict": "unchecked", "evidence": str(e)[:120]} for c in cs]
+                continue
+        if len(v) != len(cs):
+            llm.log.errors.append(f"citecheck {url}: {len(v)} verdicts for {len(cs)} claims")
         for c, verdict in zip(cs, v):
             results.append({"claim": c, "url": url, "verdict": verdict.verdict, "evidence": verdict.evidence})
     return results
