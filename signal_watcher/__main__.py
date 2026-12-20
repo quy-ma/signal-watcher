@@ -34,7 +34,22 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--candidates", type=int, default=15, help="top-scored items sent to the writer")
     w.add_argument("--min-score", type=int, default=5, help="items below this never reach the digest")
     w.add_argument("--dry-run", action="store_true", help="use fake scores instead of the API")
+    c = sub.add_parser("check-sources", help="try every feed in sources.yaml and write sources-status.md")
+    c.add_argument("--sources", type=Path, default=ROOT / "sources.yaml")
+    c.add_argument("--out", type=Path, default=ROOT / "sources-status.md")
     args = p.parse_args(argv)
+    if args.cmd == "check-sources":
+        from .config import load_sources as _ls
+        from .fetch import check_feed
+        rows = ["# Source status", "", f"_Checked {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC._", "",
+                "| Source | On | Items in feed | Newest | Full text? | Problem |", "|---|---|---|---|---|---|"]
+        for s in _ls(args.sources, include_disabled=True):
+            r = check_feed(s)
+            rows.append(f"| {s.id} | {'yes' if s.enabled else 'no'} | {r['entries']} | {r['newest'] or ''} | "
+                        f"{r['avg_chars']} chars | {r['error'] or ''} |")
+        args.out.write_text("\n".join(rows) + "\n")
+        print(args.out.read_text())
+        return 0
 
     now = datetime.now(timezone.utc)
     since = now - timedelta(days=args.since_days)

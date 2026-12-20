@@ -66,3 +66,21 @@ def fetch_source(source: Source, since: datetime) -> tuple[list[Item], str | Non
             summary=_clean(body),
         ))
     return items, None
+
+
+def check_feed(source: Source) -> dict:
+    """Health check for one feed: entry count, newest date, average text length."""
+    feed = feedparser.parse(source.url, agent=USER_AGENT)
+    status = feed.get("status")
+    err = None
+    if not feed.entries:
+        err = f"HTTP {status}" if status and status >= 400 else str(feed.get("bozo_exception", "no entries"))[:80]
+    dates = [d for d in (_published(e) for e in feed.entries) if d]
+    lengths = [len(_clean(max(e.get("summary", ""), (e.get("content") or [{}])[0].get("value", ""), key=len)))
+               for e in feed.entries]
+    return {
+        "entries": len(feed.entries),
+        "newest": max(dates).strftime("%Y-%m-%d") if dates else None,
+        "avg_chars": sum(lengths) // len(lengths) if lengths else 0,
+        "error": err,
+    }
