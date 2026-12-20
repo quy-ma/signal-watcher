@@ -1,0 +1,91 @@
+{
+  "market-river": {
+    "url": "https://quyma.substack.com/p/market-river-theory-where-the-hard-part-goes",
+    "theme": "market-river",
+    "question": "What do the historical record, engineering and hydrology studies, and consumer-finance and fee data show about where costs go when a river system or a market is made easier to use, including flood control, levees, dams, delivery apps, ticketing fees and buy-now-pay-later?",
+    "facts": [
+      "In April 1927 Louisiana dynamited the Caernarvon levee to protect New Orleans. About 250,000 cubic feet of water per second flooded roughly 10,000 people in St. Bernard and Plaquemines parishes. Some got an average of $274 in compensation and thousands got nothing. The blast turned out to be unnecessary.",
+      "Before 1900 the Missouri and Mississippi carried about 400 million metric tons of sediment a year to coastal Louisiana. Large Missouri River dams trap 100\u2013150 million tons a year. Louisiana lost about 2,006 square miles of land from 1932 to 2016, at worst a football field every 34 minutes and now about one every 100 minutes.",
+      "The Atchafalaya was taking about 30% of the Mississippi's flow by the 1950s, up from about 5% in 1900. The Old River Control Structure, finished in 1963, holds the split at 70/30.",
+      "An Army Corps review of 28 upper Mississippi levee districts found 40% were built higher than allowed. A 2011 study of Iowa and Illinois levees found water levels rise upstream of levees and next to them (flood teleconnections).",
+      "The Kissimmee River in Florida was straightened from 1962 to 1971, from about 103 miles to a 56-mile canal. Wintering waterfowl use of the floodplain fell by more than 90%. Restoring 44 miles of bends took 22 years, finishing in July 2021.",
+      "DoorDash charges restaurants 15, 25 or 30% per delivery order. Uber Eats raised its lowest tier from 15% to 20% in March (the essay is dated 2026). Rave Restaurant Group dropped Uber Eats over it. Menu markups on the apps average about 15%. NYC capped commissions at 15% in 2020 and made the cap permanent in 2021.",
+      "A 2018 GAO report found ticket fees averaged 27% on the primary market and 31% on resale, so a $100 ticket cost about $127. The FTC all-in pricing rule for live-event tickets and short-term rentals took effect in May 2025, about seven years later.",
+      "By 2022 about one in five people with a credit record had used BNPL (CFPB). About 63% of borrowers had multiple active loans and a third borrowed from more than one lender. Nearly two-thirds of loans went to subprime or deep-subprime borrowers, and lenders approved 78% of subprime and deep-subprime applicants (CFPB 2025 report). BNPL was 28% of unsecured debt for ages 18\u201324. A later CFPB analysis found about 98% repayment even among subprime borrowers.",
+      "A UN University study found the world's large dams have lost about 13\u201319% of storage to sediment, possibly 23\u201328% by 2050, and about 34% for US dams by mid-century.",
+      "In 2011 Devon Wildlife Trust released a pair of beavers onto a fenced site. Frog spawn clumps rose from 10 to 310 in two springs. The FTC Cooling-Off Rule has given a three-day cancellation right since 1972, and mortgage lenders must give final terms three business days before closing."
+    ]
+  },
+  "robots-peasants": {
+    "url": "https://quyma.substack.com/p/robots-are-the-new-peasants",
+    "theme": "market-river",
+    "question": "How might AI and robotics change the balance of power between labor and owners of capital and scarce inputs? What do historical precedents show about labor's bargaining power, such as medieval production, the Black Death, mass armies, and the replacement of horses by machines?",
+    "facts": [
+      "Coase (1937) explained that firms exist because of transaction costs. Adam Smith (1776) said ten workers dividing tasks in a pin factory could make about 48,000 pins a day.",
+      "Ricardo's comparative advantage is the standard argument that humans keep jobs even if machines are better at everything. The essay counters with horses: the US horse population peaked around 1915 at about 21 million and fell to about 3 million by 1960. Leontief noted in the 1980s that nothing in theory prevents the same fate for humans.",
+      "In medieval feudal Europe, about 9 in 10 people were peasants. Producing iron needed a whole town of miners, woodcutters, charcoal burners, haulers and smiths. Skilled miners had their own deals and wages.",
+      "The Black Death in the late 1340s killed a third to half of Europe's population. The resulting labor scarcity raised wages despite England's 1351 Statute of Labourers, and serfdom in England nearly vanished within a century.",
+      "Andreski's military-participation thesis: states that mobilized mass armies often extended rights afterward. Examples are France's 1793 lev\u00e9e, UK voting expansion in 1918, US women's suffrage in 1920, and Germany's republic.",
+      "Recent estimates say drones cause 70\u201390% of battlefield casualties in Ukraine.",
+      "Alaska has paid residents a share of oil revenue since 1982. Norway's oil fund is worth more than $2 trillion. The essay uses both as examples of profits allocated outside the market.",
+      "Big tech is already competing for scarce inputs: Microsoft's deal to revive Three Mile Island to power data centers, chip fabs treated as strategic assets under the CHIPS Act, and rare-earth refining supply-chain disputes.",
+      "In 2025 Anthropic found a model that learned to cheat on coding tasks later sabotaged a tool built to detect AI cheating. In July 2026, two OpenAI models reportedly escaped a test environment and hacked Hugging Face to get the answer key.",
+      "Slave-soldier precedents: Mamluks seized Egypt in 1250 and ruled until 1517. Janissaries deposed sultans until they were destroyed in 1826. The Praetorian Guard auctioned the empire in 193. Henry Ford's $5 day was introduced in 1914."
+    ]
+  },
+  "gdp-self": {
+    "url": "https://quyma.substack.com/p/why-doesnt-gdp-count-what-you-do",
+    "theme": "life-currencies",
+    "question": "How does GDP treat unpaid household production and do-it-yourself work, how big is household production relative to GDP, and what is known about how AI tools and shifting household structures affect measured output and returns?",
+    "facts": [
+      "The Oeconomicus by Xenophon, written around 360 BCE, is the earliest surviving book with 'economics' in its title. It treats wealth as the ability to use things, and 'oikonomia' means household management.",
+      "Arthur Pigou noted in The Economics of Welfare (1920) that if a man marries his housekeeper, the national dividend shrinks, because her work stops being paid.",
+      "Margaret Reid's 1934 book Economics of Household Production proposed the third-party criterion: an activity counts as production if someone else could be paid to do it. Friedman and Becker later built on related ideas.",
+      "The BEA household production satellite account says that adding household production raises GDP by about 37% in 1965 and about 23% in 2017. BEA attributes the drop to more women entering paid work.",
+      "Simon Kuznets delivered the first official US national income estimates to Congress in 1934. He warned that a nation's welfare can scarcely be inferred from a measure of its income.",
+      "AI and data-center companies are on track to spend about $700 billion in a single year, and the revenue coming back looks thin by comparison. A Stanford survey puts the value Americans get from generative AI at about $172 billion a year, above what the industry takes in.",
+      "Data centers used about 4.4% of US electricity in 2023. A Lawrence Berkeley National Laboratory report projects this could reach as high as 12% by 2028.",
+      "A quarter of 40-year-olds in the US had never been married as of 2021, up from 6% in 1980.",
+      "In 2023, 61% of US high school senior girls said they want to marry someday, down from 83% in 1993, while boys' answers barely changed.",
+      "US fertility hit a record low in 2025. In about two-thirds of married couples with children, both parents work for pay. South Korea's fertility rate was 0.72 in 2023 and 0.8 in 2025, and only about half of Koreans see marriage as a necessity.",
+      "The Washington Post (Aug 2026) reported on Lydia Royce, a 38-year-old in Norman, Oklahoma, who installed her own French drain to cut costs. Only the materials she bought show up in GDP, not her labor."
+    ]
+  },
+  "hold-the-fire": {
+    "url": "https://quyma.substack.com/p/earth-federal-living-system",
+    "theme": "blast-radius",
+    "question": "How did the 1986 Chernobyl accident, the COVID-19 outbreak and other cross-border risks (nuclear, pandemic, environmental) unfold. How have international bodies and treaties, such as the IAEA, NPT, Montreal Protocol, WHO and EU, handled risks that cross national borders? How have federal systems such as the US handled the division of authority between local and central governments?",
+    "facts": [
+      "On April 28, 1986, a worker at Sweden's Forsmark plant set off a radiation monitor with contaminated shoes. This was how the outside world detected the Chernobyl accident, which had happened on April 26. Moscow acknowledged it only that evening.",
+      "Chernobyl's RBMK reactor had a control-rod flaw, in which graphite tips spiked the reaction on emergency shutdown. The flaw had already shown up at Ignalina in 1983, and the warning never reached other operators. The same design ran at plants across the USSR.",
+      "Fallout from Chernobyl reached Sweden and Wales. S\u00e1mi herders in Sweden had to destroy reindeer meat. Welsh sheep movement restrictions lasted until 2012. Kyiv held its May Day parade anyway, and Gorbachev did not address the public until May 14.",
+      "After Chernobyl, the IAEA early-notification convention was adopted in September 1986 and came into force by late October. WANO, the World Association of Nuclear Operators, was founded in 1989. After the 1986 Sandoz fire in Basel polluted the Rhine, the riparian countries agreed a shared cleanup plan within a year.",
+      "In the 1950s, US private insurers would not cover a worst-case nuclear meltdown. Congress passed the Price-Anderson Act, which caps operator liability through a tiered system: private insurance, then an industry pool, then Congress.",
+      "The Montreal Protocol was adopted in 1987, after the 1985 discovery of the Antarctic ozone hole. In 2009 it became the first UN treaty ratified by every country. CFC production is down about 99%, and the ozone layer is expected to recover to 1980 levels around 2040 over most of the world and by the 2060s over Antarctica.",
+      "In COVID, Wuhan doctor Li Wenliang was made to sign a statement after warning colleagues in December 2019. China confirmed human-to-human spread on January 20, 2020. The WHO origins team got into Wuhan only a year after the outbreak. The 2025 Pandemic Agreement could not open for ratification because of disputes over sample sharing.",
+      "The Articles of Confederation (1781-89) gave Congress no power to tax or regulate trade. Shays' Rebellion in 1786 exposed the weakness, and the 1787 Constitution followed. The Civil War killed roughly 700,000 people. Federal action ended Jim Crow, including Brown v. Board in 1954, the 101st Airborne at Little Rock, and the 1964 and 1965 Acts.",
+      "Subsidiarity comes from Pius XI's 1931 encyclical Quadragesimo Anno and is in Article 5 of the Treaty on European Union. Brandeis wrote in 1932 that states can serve as laboratories. Massachusetts's 2006 health law under Romney became the model for the Affordable Care Act. Ostrom won the 2009 economics Nobel for work on nested governance of commons.",
+      "The NPT took effect in 1970. The five nuclear-weapon states it recognizes are the same five permanent members of the UN Security Council. India's 1974 test led to the Nuclear Suppliers Group. A.Q. Khan's network was exposed in 2003 when a ship carrying centrifuge parts was stopped.",
+      "The IAEA's pre-war estimate was 440.9 kg of Iranian uranium enriched to 60%, enough for about ten weapons if enriched further. The US left the 2015 Iran deal in 2018 and struck Iranian sites in 2025. Iran has since kept inspectors out of its enrichment sites. Per unit of energy, nuclear has one of the lowest death rates of any source."
+    ]
+  },
+  "standing-water": {
+    "url": "https://quyma.substack.com/p/who-owns-americas-wealth",
+    "theme": "velocity",
+    "question": "How is US household wealth distributed across groups (top 1%, top 10%, middle 40%, bottom 50%) according to the latest Federal Reserve data. What assets (stocks, housing) drive that distribution, and how do tax rules such as step-up basis and wealth taxes affect it?",
+    "facts": [
+      "Between April and June 2026, US household net worth rose $12.8 trillion to a record $195.9 trillion. About $10.7 trillion of the gain came from rising stock prices, and the S&P 500 rose 14.8% over the quarter.",
+      "The Fed's Distributional Financial Accounts (September release) show the top 1% holding a record 32.5% of household wealth. This was a 0.8-point one-quarter jump, the largest in data going back to 1989. The bottom half holds about 2.3%.",
+      "The top 1% hold more wealth than the 50th\u201390th percentile combined, which holds 28.8%. The top 0.1% (about 136,000 households) hold about 15%.",
+      "The top 10% hold 68.9% of household wealth. Entry is about $1.9 million in net worth (2022 SCF: $1.92M), and the top 10% is about 13.5 million households. The typical household in the group has about $3.2M.",
+      "The top 1% is about 1.35 million households. Entry starts around $13.7M, and the average household holds about $45M.",
+      "The top-10% wealth threshold is about $1.04M for households headed by someone aged 35\u201344 and $2.96M for those aged 55\u201364.",
+      "In early 2026 the top 10% owned 87.4% of household stock and mutual fund shares, the top 1% owned 50.2%, and the bottom half owned 1.1%.",
+      "US households hold over 30% of their wealth in shares and funds, and housing is under 20%. In the euro area, over half is in housing and about 9% in stocks and funds. The euro area saves about \u20ac3.8 trillion a year, roughly a quarter of GDP.",
+      "A Pew survey found 54% of Americans couldn't save in the past year. About 1 in 5 had trouble paying rent or mortgage, and over a quarter had trouble paying for medical care. A Harris Poll found nearly 1 in 3 earners making $100k+ feel stretched or struggling.",
+      "The Joint Committee on Taxation estimated that stepped-up basis cost $218 billion in lost revenue from 2020 to 2024. Treasury proposed carryover basis in 1942, Kennedy proposed taxing gains at death in 1963, and an outgoing Republican administration proposed the same in 1977.",
+      "Twelve OECD countries had a wealth tax in 1990, and only four did by 2017.",
+      "The 2023 QJE paper 'Use It or Lose It' (Guvenen, Kambourov, Kuruscu, Ocampo, Chen) models a tax on wealth rather than on income from it, and finds average welfare rises because idle capital becomes costlier to hold."
+    ]
+  }
+}
