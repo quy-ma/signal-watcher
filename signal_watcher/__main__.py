@@ -34,10 +34,18 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--candidates", type=int, default=15, help="top-scored items sent to the writer")
     w.add_argument("--min-score", type=int, default=5, help="items below this never reach the digest")
     w.add_argument("--dry-run", action="store_true", help="use fake scores instead of the API")
+    b = sub.add_parser("brief", help="research a digest item or a question into a cited brief")
+    b.add_argument("ask", help="a digest item ID (16 hex chars) or a free-text question")
+    b.add_argument("--db", type=Path, default=ROOT / "data" / "watcher.db")
+    b.add_argument("--out", type=Path, default=ROOT / "briefs")
+    b.add_argument("--runs", type=Path, default=ROOT / "runs.jsonl")
+    b.add_argument("--no-check", action="store_true", help="skip the citation check")
     c = sub.add_parser("check-sources", help="try every feed in sources.yaml and write sources-status.md")
     c.add_argument("--sources", type=Path, default=ROOT / "sources.yaml")
     c.add_argument("--out", type=Path, default=ROOT / "sources-status.md")
     args = p.parse_args(argv)
+    if args.cmd == "brief":
+        return run_brief_cmd(args, argv)
     if args.cmd == "check-sources":
         from .config import load_sources as _ls
         from .fetch import check_feed
@@ -102,6 +110,34 @@ def main(argv: list[str] | None = None) -> int:
           f"{rec['model_calls']} model calls, ${rec['cost_usd']:.4f}, {rec['latency_s']}s")
     for e in rec["errors"]:
         print(f"warning: {e}", file=sys.stderr)
+    return 0
+
+
+def run_brief_cmd(args, argv) -> int:
+    import re
+    from .brief import question_from_item, run_brief
+    log = RunLog(command=" ".join(argv if argv is not None else sys.argv[1:]))
+    ask = args.ask.strip()
+    if re.fullmatch(r"[0-9a-f]{16}", ask):
+        row = Store(args.db).db.execute("SELECT * FROM items WHERE id=?", (ask,)).fetchone()
+        if row is None:
+            print(f"error: no digest item with ID {ask}", file=sys.stderr)
+            return 2
+        question, slug = question_from_item(row), None
+    else:
+        question, slug = ask, None
+    try:
+        path, stats = run_brief(LLM(log), question, args.out, slug, check=not args.no_check)
+    except Exception as e:
+        log.errors.append(f"brief failed: {e}")
+        rec = log.write(args.runs)
+        print(f"error: {e} (${rec['cost_usd']:.4f} spent)", file=sys.stderr)
+        return 1
+    log.stats.update(stats, brief=str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path))
+    rec = log.write(args.runs)
+    print(f"brief: {path}")
+    print(f"citations: {stats.get('supported')} of {stats.get('claims')} confirmed; "
+          f"{rec['model_calls']} model calls, ${rec['cost_usd']:.4f}, {rec['latency_s']}s")
     return 0
 
 

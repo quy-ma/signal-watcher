@@ -30,6 +30,9 @@ PRICES = {
 T = TypeVar("T", bound=BaseModel)
 
 
+WEB_SEARCH_USD = 10 / 1000   # $10 per 1,000 searches
+
+
 class Refused(Exception):
     """The model declined the request (stop_reason == 'refusal')."""
 
@@ -43,6 +46,7 @@ class Call:
     cost_usd: float
     latency_s: float
     error: str | None = None
+    tool_calls: int = 0
 
 
 @dataclass
@@ -88,6 +92,46 @@ class LLM:
     def __init__(self, log: RunLog, client: anthropic.Anthropic | None = None):
         self.client = client or anthropic.Anthropic()
         self.log = log
+
+    def research(self, *, step: str, model: str, system: str, user: str, tools: list,
+                 effort: str = "medium", max_tokens: int = 32000, max_resumes: int = 4) -> str:
+        """Run one turn with server-side tools (web search/fetch). Returns the final text.
+
+        The server runs the search loop itself; if it hits its iteration limit it
+        returns stop_reason "pause_turn", and we send the conversation back to resume.
+        """
+        messages = [{"role": "user", "content": user}]
+        texts: list[str] = []
+        for _ in range(max_resumes + 1):
+            t0 = time.monotonic()
+            try:
+                with self.client.beta.messages.stream(
+                    model=model, max_tokens=max_tokens, system=system, messages=messages,
+                    tools=tools, output_config={"effort": effort},
+                    betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+                ) as stream:
+                    resp = stream.get_final_message()
+            except anthropic.APIError as e:
+                self.log.calls.append(Call(step, model, 0, 0, 0.0, time.monotonic() - t0, f"{type(e).__name__}: {e}"))
+                raise
+            u = resp.usage
+            searches = getattr(getattr(u, "server_tool_use", None), "web_search_requests", 0) or 0
+            served = getattr(resp, "model", model) or model
+            self.log.calls.append(Call(
+                step, served, u.input_tokens + (u.cache_read_input_tokens or 0) + (u.cache_creation_input_tokens or 0),
+                u.output_tokens,
+                cost(served, u.input_tokens + (u.cache_creation_input_tokens or 0), u.output_tokens)
+                + (u.cache_read_input_tokens or 0) * PRICES.get(served, (0, 0))[0] / 10 / 1_000_000
+                + searches * WEB_SEARCH_USD,
+                round(time.monotonic() - t0, 2), tool_calls=searches))
+            texts += [b.text for b in resp.content if b.type == "text"]
+            if resp.stop_reason == "refusal":
+                self.log.calls[-1].error = "refusal"
+                raise Refused(step)
+            if resp.stop_reason != "pause_turn":
+                return "".join(texts)
+            messages.append({"role": "assistant", "content": resp.content})
+        raise RuntimeError(f"{step}: still paused after {max_resumes} resumes")
 
     def parse(self, *, step: str, model: str, system: str, user: str, schema: type[T],
               effort: str = "low", max_tokens: int = 4000) -> T:
