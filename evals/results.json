@@ -1,0 +1,293 @@
+[
+  {
+    "slug": "market-river",
+    "url": "https://quyma.substack.com/p/market-river-theory-where-the-hard-part-goes",
+    "brief": "2026-12-20-market-river.md",
+    "claims": 25,
+    "accuracy": 0.44,
+    "facts": 10,
+    "found": 0,
+    "partly": 1,
+    "coverage": 0.05,
+    "cost_usd": 0.6915,
+    "minutes": 1.6,
+    "grades": [
+      {
+        "grade": "missing",
+        "note": "No mention of the 1927 Caernarvon levee dynamiting."
+      },
+      {
+        "grade": "missing",
+        "note": "No sediment loads or Louisiana land loss figures."
+      },
+      {
+        "grade": "missing",
+        "note": "Atchafalaya flow split and Old River Control Structure not mentioned."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief covers the Sny levee study showing levees raise flood levels for neighbours, which is related to flood teleconnections. It does not give the Corps review of 28 districts (40%) or the 2011 Iowa/Illinois study."
+      },
+      {
+        "grade": "missing",
+        "note": "Kissimmee River not mentioned."
+      },
+      {
+        "grade": "missing",
+        "note": "Delivery app fees are only listed as an open question, with no figures."
+      },
+      {
+        "grade": "missing",
+        "note": "Ticketing fees appear only as an open question; no GAO 27%/31% figures or FTC rule date."
+      },
+      {
+        "grade": "missing",
+        "note": "BNPL appears only as an open question; no CFPB figures."
+      },
+      {
+        "grade": "missing",
+        "note": "No reservoir sedimentation figures; the brief says it did not open that evidence."
+      },
+      {
+        "grade": "missing",
+        "note": "Beaver and Devon Wildlife Trust data, the FTC Cooling-Off Rule and mortgage timing are absent."
+      }
+    ]
+  },
+  {
+    "slug": "robots-peasants",
+    "url": "https://quyma.substack.com/p/robots-are-the-new-peasants",
+    "brief": "2026-12-20-robots-peasants.md",
+    "claims": 30,
+    "accuracy": 0.267,
+    "facts": 10,
+    "found": 0,
+    "partly": 2,
+    "coverage": 0.1,
+    "cost_usd": 0.4743,
+    "minutes": 2.1,
+    "grades": [
+      {
+        "grade": "missing",
+        "note": "No mention of Coase, transaction costs, or Adam Smith's pin factory."
+      },
+      {
+        "grade": "partly",
+        "note": "Horses and Leontief's analogy appear, with about 3 million horses by 1960. The brief gives a 26 million farm horses and mules figure for 1920, not 21 million in 1915. It does not mention Ricardo's comparative advantage."
+      },
+      {
+        "grade": "missing",
+        "note": "Nothing on medieval peasants, iron production, or skilled miners."
+      },
+      {
+        "grade": "partly",
+        "note": "The brief says the plague killed a third to half of England's population and covers the 1351 Statute of Labourers and wages rising despite it. It does not mention serfdom nearly vanishing, and it gives the England figure rather than Europe's."
+      },
+      {
+        "grade": "missing",
+        "note": "No mention of Andreski's military-participation thesis or its examples. Scheidel's mass mobilization is discussed instead."
+      },
+      {
+        "grade": "missing",
+        "note": "No drone casualty statistics for Ukraine."
+      },
+      {
+        "grade": "missing",
+        "note": "No mention of Alaska's or Norway's funds."
+      },
+      {
+        "grade": "missing",
+        "note": "No mention of Three Mile Island, the CHIPS Act, or rare-earth disputes."
+      },
+      {
+        "grade": "missing",
+        "note": "No mention of AI cheating or sabotage incidents, or the Hugging Face hack."
+      },
+      {
+        "grade": "missing",
+        "note": "No mention of Mamluks, Janissaries, the Praetorian Guard, or Ford's $5 day."
+      }
+    ]
+  },
+  {
+    "slug": "gdp-self",
+    "url": "https://quyma.substack.com/p/why-doesnt-gdp-count-what-you-do",
+    "brief": "2026-12-20-gdp-self.md",
+    "claims": 33,
+    "accuracy": 0.242,
+    "facts": 11,
+    "found": 0,
+    "partly": 1,
+    "coverage": 0.045,
+    "cost_usd": 0.6553,
+    "minutes": 2.1,
+    "grades": [
+      {
+        "grade": "missing",
+        "note": "No mention of Xenophon or the Oeconomicus."
+      },
+      {
+        "grade": "missing",
+        "note": "Pigou and the housekeeper example are not in the brief."
+      },
+      {
+        "grade": "missing",
+        "note": "Margaret Reid and the third-party criterion are absent."
+      },
+      {
+        "grade": "partly",
+        "note": "The brief gives 37% in 1965 and the decline to 23% in 2017, but as a share of satellite output, not a GDP uplift. Its GDP-uplift figures are 37% and 25% for 1965 and 2020, and it does not attribute the drop to women entering paid work."
+      },
+      {
+        "grade": "missing",
+        "note": "No Kuznets or 1934 Congress estimates."
+      },
+      {
+        "grade": "missing",
+        "note": "No $700B AI capex or Stanford $172B survey figures."
+      },
+      {
+        "grade": "missing",
+        "note": "No data center electricity figures."
+      },
+      {
+        "grade": "missing",
+        "note": "No marriage-rate statistics."
+      },
+      {
+        "grade": "missing",
+        "note": "No survey data on high school seniors' marriage intentions."
+      },
+      {
+        "grade": "missing",
+        "note": "No fertility, dual-earner or South Korea marriage data. Korea appears only in an OECD unpaid-work figure."
+      },
+      {
+        "grade": "missing",
+        "note": "No Lydia Royce or French drain example."
+      }
+    ]
+  },
+  {
+    "slug": "hold-the-fire",
+    "url": "https://quyma.substack.com/p/earth-federal-living-system",
+    "brief": "2026-12-20-hold-the-fire.md",
+    "claims": 42,
+    "accuracy": 0.5,
+    "facts": 11,
+    "found": 0,
+    "partly": 5,
+    "coverage": 0.227,
+    "cost_usd": 0.5824,
+    "minutes": 2.0,
+    "grades": [
+      {
+        "grade": "missing",
+        "note": "Forsmark detection on April 28 is not in the brief; the open questions say the disclosure timeline was not verified."
+      },
+      {
+        "grade": "missing",
+        "note": "The RBMK control-rod flaw and the Ignalina 1983 precedent are absent. The brief says only 'flawed reactor design'."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief says radionuclides were measurable across the northern hemisphere and deposited in Europe. It has no Sweden or Wales detail, no reindeer or sheep, no May Day parade and no Gorbachev."
+      },
+      {
+        "grade": "partly",
+        "note": "Early Notification Convention adopted September 1986 is covered. Entry into force by late October, WANO 1989 and the Sandoz/Rhine plan are missing."
+      },
+      {
+        "grade": "missing",
+        "note": "Price-Anderson and nuclear insurance are not mentioned."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief has the 1985 ozone hole discovery, 1987 adoption and 2008 universal ratification. Facts say 2009, which differs. The CFC reduction and ozone recovery projections are missing."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief covers the Pandemic Agreement being unable to open for signature until the PABS annex is adopted. Li Wenliang, the Jan 20 confirmation of human-to-human spread and the WHO origins team access are missing."
+      },
+      {
+        "grade": "missing",
+        "note": "Articles of Confederation, Shays' Rebellion, the Civil War and Jim Crow are not covered. The brief only has Jacobson and the Commerce Clause."
+      },
+      {
+        "grade": "missing",
+        "note": "Subsidiarity, Brandeis, the Massachusetts health law and Ostrom are not in the brief."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief has the NPT entering into force in 1970 and the NPT membership gaps. The five nuclear-weapon states, the NSG, India's 1974 test and the A.Q. Khan network are missing."
+      },
+      {
+        "grade": "missing",
+        "note": "The 440.9 kg estimate, the 2018 US exit from the Iran deal, the 2025 strikes and the nuclear death-rate comparison are absent. The brief says it did not check Iran."
+      }
+    ]
+  },
+  {
+    "slug": "standing-water",
+    "url": "https://quyma.substack.com/p/who-owns-americas-wealth",
+    "brief": "2026-12-20-standing-water.md",
+    "claims": 37,
+    "accuracy": 0.378,
+    "facts": 12,
+    "found": 0,
+    "partly": 4,
+    "coverage": 0.167,
+    "cost_usd": 0.6703,
+    "minutes": 2.0,
+    "grades": [
+      {
+        "grade": "missing",
+        "note": "No mention of the $12.8T rise to $195.9T, the $10.7T from stocks, or the S&P 500's 14.8%."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief has top 1% at 32.5%, the highest since 1989, and bottom 50% at 2.3%. It lacks the 0.8-point one-quarter jump and presents a conflicting 29.1% revision."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief has 28.8% for the 50th-90th percentile. It does not say the top 1% hold more than that group, and its top 0.1% figure (13.7%) differs from the ~15% and 136,000 households."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief has the 68.9% top-10% share. It lacks the $1.9M entry threshold, 13.5M households and ~$3.2M typical household."
+      },
+      {
+        "grade": "missing",
+        "note": "No top 1% household count, $13.7M entry threshold or $45M average."
+      },
+      {
+        "grade": "missing",
+        "note": "No age-specific top-10% thresholds."
+      },
+      {
+        "grade": "missing",
+        "note": "The brief has asset-level dollar holdings, but no stock and mutual fund share percentages (87.4%, 50.2%, 1.1%)."
+      },
+      {
+        "grade": "missing",
+        "note": "No US vs euro area asset composition or euro area savings figures."
+      },
+      {
+        "grade": "missing",
+        "note": "No Pew or Harris Poll survey data."
+      },
+      {
+        "grade": "partly",
+        "note": "Brief has step-up cost ($72.5B in 2026, CBO 2019 figures) but not the $218B JCT 2020-2024 estimate or the 1942, 1963 and 1977 proposal history."
+      },
+      {
+        "grade": "missing",
+        "note": "No OECD wealth tax count for 1990 vs 2017."
+      },
+      {
+        "grade": "missing",
+        "note": "No mention of the 'Use It or Lose It' QJE paper."
+      }
+    ]
+  }
+]
