@@ -54,9 +54,21 @@ the key number or specifics; missing = not in the brief. Short note each."""
 def prepare(llm: LLM, essays_file: Path, out: Path) -> dict:
     cases = {}
     for e in yaml.safe_load(essays_file.read_text())["essays"]:
-        text = page_text(e["url"])
-        c = llm.parse(step="eval-prepare", model=WRITER_MODEL, system=PREP,
-                      user=f"ESSAY ({e['url']}):\n{text}", schema=Case, effort="medium")
+        try:
+            text = page_text(e["url"])
+            c = llm.parse(step="eval-prepare", model=WRITER_MODEL, system=PREP,
+                          user=f"ESSAY ({e['url']}):\n{text}", schema=Case, effort="medium")
+        except Exception as first:
+            # Substack refuses plain scripts (403); Claude's web_fetch tool can read it.
+            llm.log.errors.append(f"eval prepare {e['slug']}: {first}; using web_fetch")
+            out_text = llm.research(
+                step="eval-prepare-fetch", model=WRITER_MODEL,
+                system=PREP + '\nOpen the essay URL with web_fetch first. Then answer with ONLY a JSON object: '
+                              '{"question": "...", "facts": ["...", "..."]}',
+                user=f"ESSAY URL: {e['url']}",
+                tools=[{"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 2}],
+                effort="medium", max_tokens=16000)
+            c = Case.model_validate_json(out_text[out_text.find("{"): out_text.rfind("}") + 1])
         cases[e["slug"]] = {"url": e["url"], "theme": e["theme"], **c.model_dump()}
     out.write_text(json.dumps(cases, indent=2) + "\n")
     return cases
