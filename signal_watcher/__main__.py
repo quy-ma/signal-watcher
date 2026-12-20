@@ -40,12 +40,34 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--out", type=Path, default=ROOT / "briefs")
     b.add_argument("--runs", type=Path, default=ROOT / "runs.jsonl")
     b.add_argument("--no-check", action="store_true", help="skip the citation check")
+    ev = sub.add_parser("eval", help="prepare or run the essay eval")
+    ev.add_argument("step", choices=["prepare", "run"])
+    ev.add_argument("--only", nargs="*", help="run only these case slugs")
+    ev.add_argument("--runs", type=Path, default=ROOT / "runs.jsonl")
     c = sub.add_parser("check-sources", help="try every feed in sources.yaml and write sources-status.md")
     c.add_argument("--sources", type=Path, default=ROOT / "sources.yaml")
     c.add_argument("--out", type=Path, default=ROOT / "sources-status.md")
     args = p.parse_args(argv)
     if args.cmd == "brief":
         return run_brief_cmd(args, argv)
+    if args.cmd == "eval":
+        from . import evaluate
+        log = RunLog(command=" ".join(argv if argv is not None else sys.argv[1:]))
+        llm = LLM(log)
+        code = 0
+        try:
+            if args.step == "prepare":
+                evaluate.prepare(llm, ROOT / "evals" / "essays.yaml", ROOT / "evals" / "cases.json")
+            else:
+                rows = evaluate.run(llm, ROOT / "evals" / "cases.json", ROOT / "evals" / "briefs",
+                                    ROOT / "evals" / "results.md", args.only)
+                log.stats.update(cases=len(rows), failed=sum(1 for r in rows if "error" in r))
+        except Exception as e:
+            log.errors.append(f"eval {args.step} failed: {e}")
+            code = 1
+        rec = log.write(args.runs)
+        print(f"eval {args.step}: {rec['model_calls']} model calls, ${rec['cost_usd']:.4f}; errors: {rec['errors']}")
+        return code
     if args.cmd == "check-sources":
         from .config import load_sources as _ls
         from .fetch import check_feed

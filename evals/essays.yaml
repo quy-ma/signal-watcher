@@ -1,0 +1,18 @@
+# Five past Marketplace essays, one per theme. The eval asks the brief writer
+# each essay's research question and grades the brief against what the essay used.
+essays:
+  - slug: market-river
+    theme: market-river
+    url: https://quyma.substack.com/p/market-river-theory-where-the-hard-part-goes
+  - slug: robots-peasants
+    theme: market-river
+    url: https://quyma.substack.com/p/robots-are-the-new-peasants
+  - slug: gdp-self
+    theme: life-currencies
+    url: https://quyma.substack.com/p/why-doesnt-gdp-count-what-you-do
+  - slug: hold-the-fire
+    theme: blast-radius
+    url: https://quyma.substack.com/p/earth-federal-living-system
+  - slug: standing-water
+    theme: velocity
+    url: https://quyma.substack.com/p/who-owns-americas-wealth

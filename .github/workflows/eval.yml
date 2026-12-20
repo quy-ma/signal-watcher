@@ -1,0 +1,43 @@
+name: eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "prepare (read the essays once) or run (write and grade briefs)"
+        default: "run"
+        type: choice
+        options: [prepare, run]
+      only:
+        description: "Optional: case slugs to run, space-separated (blank = all 5)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: eval
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY: ${{ inputs.only }}
+        run: python -m signal_watcher eval "${{ inputs.step }}" ${ONLY:+--only $ONLY}
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "signal-watcher[bot]"
+          git config user.email "signal-watcher@users.noreply.github.com"
+          git add evals runs.jsonl
+          git diff --cached --quiet || git commit -m "eval: ${{ inputs.step }} $(date -u +%F)"
+          git pull --rebase -q && git push
