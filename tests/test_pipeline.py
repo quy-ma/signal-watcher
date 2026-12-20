@@ -9,9 +9,35 @@ ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
 
 
+FEED_ITEMS = [
+    ("FTC finalizes rule banning hidden junk fees on live-event tickets", "The rule requires all-in pricing up front."),
+    ("Compute shortage pushes GPU rental prices up 30%", "Cloud providers ration capacity as model training demand spikes."),
+    ("New frontier model evaluation finds cyber uplift", "A government AI safety institute published pre-deployment test results."),
+    ("Top 10% now hold 67% of household wealth, Fed data show", "Distributional Financial Accounts update for Q3."),
+    ("Americans spent more time on unpaid care in 2025", "ATUS shows care hours rose while reported wellbeing fell."),
+    ("Old item outside the window", "Should be filtered by date."),
+]
+
+
+def write_feed(tmp_path) -> Path:
+    """Fixture feed dated relative to today, so the tests never age out."""
+    from datetime import datetime, timedelta, timezone
+    from email.utils import format_datetime
+    now = datetime.now(timezone.utc)
+    items = "".join(
+        f"<item><title>{t}</title><link>https://example.com/{n}</link><description>{d}</description>"
+        f"<pubDate>{format_datetime(now - timedelta(days=60 if n == 5 else n + 1))}</pubDate></item>"
+        for n, (t, d) in enumerate(FEED_ITEMS))
+    feed = tmp_path / "feed.xml"
+    feed.write_text(f'<?xml version="1.0"?><rss version="2.0"><channel><title>Fixture</title>{items}</channel></rss>')
+    src = tmp_path / "sources.yaml"
+    src.write_text(f"sources:\n  - {{id: fixture, name: Fixture, url: {feed}, enabled: true}}\n")
+    return src
+
+
 def run(tmp_path, *extra):
     return main(["watch", "--dry-run", "--min-score", "0",
-                 "--sources", str(FIX / "sources.yaml"),
+                 "--sources", str(write_feed(tmp_path)),
                  "--db", str(tmp_path / "w.db"),
                  "--out", str(tmp_path / "digests"),
                  "--runs", str(tmp_path / "runs.jsonl"), *extra])

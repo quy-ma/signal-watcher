@@ -1,6 +1,0 @@
-sources:
-  - id: fixture
-    name: Local fixture feed
-    url: tests/fixtures/feed.xml
-    themes: [market-river]
-    enabled: true
