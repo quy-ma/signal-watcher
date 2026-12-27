@@ -11,8 +11,8 @@ Python and the Claude API directly. No agent framework.
 
 | | Before (by hand) | After |
 |---|---|---|
-| Weekly scan of the sources | ~__ hours | One scheduled run: 64 items scored, 5 picked, **$0.04**, under 2 minutes |
-| Research for one essay question | ~__ hours | One brief in **~2 minutes** for **$0.12 to $0.70**, with every citation checked |
+| Weekly scan of the sources | ~30 minutes a week (author's estimate) | One scheduled run: 64 items scored, 5 picked, **$0.04**, under 2 minutes |
+| Research for essays | 2 to 6 hours a week (author's estimate) | One brief in **~2 minutes** for **$0.12 to $0.70**, with every citation checked |
 | Knowing which claims to trust | Re-read every source | The citation check marks each claim confirmed, partly supported, not found, or unopenable |
 
 Costs come from `runs.jsonl`, which logs tokens, dollars, latency and errors for every run.
